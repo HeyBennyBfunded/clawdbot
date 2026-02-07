@@ -1,0 +1,33 @@
+# Netlify Configuration for BFunded
+# This is optimized for drag-and-drop deployment
+
+[build]
+  # No build command needed - dist folder is pre-built
+  publish = "dist"
+  
+  # Functions directory
+  functions = "netlify/functions"
+
+# Redirect API calls to the functions
+[[redirects]]
+  from = "/api/signalhire/*"
+  to = "/.netlify/functions/signalhire-proxy/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/api/apollo/*"
+  to = "/.netlify/functions/apollo-proxy/:splat"
+  status = 200
+
+# SPA fallback - serve index.html for all routes (must be last)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
